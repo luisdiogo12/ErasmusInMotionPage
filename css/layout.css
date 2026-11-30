@@ -1,0 +1,49 @@
+/*
+    layout.css — Elementos comuns a todas as páginas: o cabeçalho com o nome do site e a navegação.
+*/
+
+/* Cabeçalho fixo no topo durante o scroll (sticky), com altura definida em base.css.
+   O fundo e o z-index garantem que fica por cima do conteúdo (ex.: botões e legenda do mapa) */
+.site_header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* As âncoras (#) param abaixo do cabeçalho fixo */
+html {
+    scroll-padding-top: var(--header-height);
+}
+
+.site_title {
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.site_header nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.site_header nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+/* Ligação sob o rato ou da página atual (aria-current="page") */
+.site_header nav a:hover,
+.site_header nav a[aria-current="page"] {
+    color: var(--accent);
+}
+
+.site_header nav a[aria-current="page"] {
+    font-weight: 600;
+}

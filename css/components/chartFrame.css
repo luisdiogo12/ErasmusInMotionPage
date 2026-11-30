@@ -1,0 +1,32 @@
+/*
+    chartFrame.css — Moldura dos gráficos (js/components/chartFrame.js): título e SVG.
+    .chart_title é também usado nos títulos das listas de barras e da pirâmide.
+*/
+
+/* Moldura em coluna: o título ocupa a altura necessária e o SVG o restante.
+   min-height: 0 permite que o SVG encolha para caber no contentor */
+.chart_frame {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.chart_title {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+}
+
+/* SVG do gráfico: ocupa o espaço restante da moldura */
+.chart {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+/* Texto dos gráficos */
+.chart text {
+    font-family: inherit;
+    font-size: 11px;
+    fill: var(--text-muted);
+}

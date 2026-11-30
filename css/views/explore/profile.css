@@ -1,0 +1,59 @@
+/*
+    profile.css — Perfil dos estudantes (js/views/explore/profile.js).
+    A pirâmide e as barras usam os estilos dos componentes (pyramid.css, barList.css).
+*/
+
+/* Frase que identifica os estudantes representados */
+.profile_audience {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Nota por baixo da pirâmide (estudantes sem género indicado) */
+.profile_note {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Legenda do surplus: amostra de cor e texto */
+.profile_legend {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Amostra; a cor é definida em JavaScript */
+.profile_swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+/* Barras em duas colunas: área de estudo à esquerda; nível de ensino e "menos oportunidades" à direita.
+   Sem scroll interno: a secção cresce o necessário (.explore_flows_profile, em explore.css) */
+#profile_bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+    align-content: start;
+}
+
+/* A área de estudo ocupa as duas linhas da coluna esquerda */
+#profile_bars .profile_group:first-child {
+    grid-row: span 2;
+}
+
+.profile_group {
+    margin-bottom: 0.75rem;
+}
+
+/* Espaçamento entre barras mais reduzido do que o padrão */
+#profile_bars .bar_list_line {
+    margin-bottom: 2px;
+}

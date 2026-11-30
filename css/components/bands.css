@@ -1,0 +1,15 @@
+/*
+    bands.css — Faixas sombreadas dos gráficos de linhas (js/components/bands.js).
+*/
+
+/* Faixa semitransparente, para não esconder as linhas */
+.band {
+    fill: #9ca3af;
+    opacity: 0.15;
+}
+
+/* Etiqueta da faixa (ex.: "COVID-19") */
+.chart .band_label {
+    fill: var(--text);
+    font-weight: 600;
+}

@@ -1,0 +1,41 @@
+/*
+    numberCards.css — Cartões de números (js/components/numberCards.js).
+    A largura mínima de cada cartão é definida pela variável --card-min (por omissão 8rem).
+*/
+
+/* Grelha com tantos cartões por linha quantos couberem */
+.number_cards {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax( var(--card-min, 8rem), 1fr ) );
+    gap: 0.5rem;
+}
+
+/* Cartão: valor em cima, descrição e nota por baixo */
+.number_card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.number_card_value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.number_card_label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Nota opcional; pre-line respeita as quebras de linha ("\n") do texto */
+.number_card_note {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--text-muted);
+    white-space: pre-line;
+}

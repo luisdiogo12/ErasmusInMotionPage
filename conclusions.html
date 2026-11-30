@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusions · Erasmus+ in Motion</title>
+    <!-- Folhas de estilo, da mais geral para a mais específica: base, layout comum, componentes, vistas e página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages/conclusions.css">
+    <!--
+        D3.js v7: carregamento de dados, escalas, eixos, projeções geográficas e manipulação do DOM/SVG.
+        Usa o objeto global d3
+    -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="site_header">
+        <a class="site_title" href="index.html">Erasmus+ in Motion</a>
+        <nav>
+            <a href="index.html">Introduction</a>
+            <a href="data.html">Data</a>
+            <a href="explore.html">Explore</a>
+            <a href="conclusions.html" aria-current="page">Conclusions</a>
+        </nav>
+    </header>
+
+    <!--
+        Página Conclusões: respostas às perguntas de investigação, em cartões (pergunta → resposta).
+        Cada cartão tem uma ligação "Explore this →" que abre o explorador com as escolhas correspondentes.
+        Os cartões são desenhados por js/pages/conclusions.js em #conclusions_groups
+    -->
+    <main id="conclusions">
+        <h1>Conclusions</h1>
+        <p class="conclusions_lead">
+            What the data says about the main questions. Each answer opens the explorer
+            with the choices that show it, so you can check it and go further.
+        </p>
+
+        <div id="conclusions_groups"></div>
+
+        <p class="source">
+            All numbers are for higher education students, 2019–2023.
+            See <a href="data.html">Data</a> for the source and the limitations.
+        </p>
+    </main>
+
+    <!-- Ponto de entrada da página (módulo ES, que importa os restantes módulos com import) -->
+    <script type="module" src="js/pages/conclusions.js"></script>
+</body>
+</html>

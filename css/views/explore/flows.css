@@ -1,0 +1,29 @@
+/*
+    flows.css — Matriz de fluxos entre países (js/views/explore/flows.js).
+*/
+
+/* Nomes dos países clicáveis; o país selecionado a negrito e na cor principal */
+.flows_labels text {
+    cursor: pointer;
+}
+
+.flows_labels .flows_label_selected {
+    fill: var(--accent);
+    font-weight: 700;
+}
+
+/* Significado das linhas e das colunas, no canto superior esquerdo */
+.flows_axis_name {
+    font-weight: 600;
+}
+
+/* Contorno da linha e da coluna do país selecionado */
+.flows_selection rect {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+
+.flows_legend {
+    margin-top: 0.25rem;
+}

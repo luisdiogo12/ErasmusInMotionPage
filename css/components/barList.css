@@ -1,0 +1,70 @@
+/*
+    barList.css — Lista de barras horizontais (js/components/barList.js).
+    As larguras das colunas de etiquetas e de valores vêm das variáveis --label-width e --value-width,
+    que podem ser definidas por lista (settings.labelWidth e settings.valueWidth).
+*/
+
+.bar_list {
+    --label-width: 7rem;
+    --value-width: 4rem;
+}
+
+/* Linha: etiqueta, calha da barra e valor */
+.bar_list_line {
+    display: grid;
+    grid-template-columns: var(--label-width) 1fr var(--value-width);
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+}
+
+/* Etiqueta e valor em coluna (texto principal e secundário).
+   min-width: 0 permite cortar etiquetas longas com reticências em vez de alargar a linha */
+.bar_list_label,
+.bar_list_value {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bar_list_label > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Valores alinhados à direita, com algarismos de largura fixa */
+.bar_list_value {
+    align-items: flex-end;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Texto secundário (sublabel, subtext) */
+.bar_list_sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Barra; largura e cor definidas em JavaScript */
+.bar_list_bar {
+    height: 14px;
+    border-radius: 2px;
+}
+
+/* Listas clicáveis */
+.bar_list_clickable .bar_list_line {
+    cursor: pointer;
+}
+
+.bar_list_clickable .bar_list_line:hover .bar_list_label > span:first-child {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Linha esbatida (ex.: categoria excluída pelos filtros) */
+.bar_list_inactive {
+    color: var(--text-muted);
+}

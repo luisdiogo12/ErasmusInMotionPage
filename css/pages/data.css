@@ -1,0 +1,157 @@
+/*
+    data.css — Página Dados (data.html, js/views/data/about.js).
+*/
+
+/* Coluna central com largura limitada, para facilitar a leitura */
+main#data {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+main#data h1 {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+}
+
+.data_lead {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* Secções separadas por uma linha superior */
+.data_section {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.data_section h2 {
+    margin: 0 0 0.75rem;
+    color: var(--accent);
+}
+
+.data_section h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+.data_section li {
+    margin-bottom: 0.4rem;
+}
+
+/* Referências da fonte */
+.data_refs {
+    font-size: 0.9rem;
+}
+
+/* Códigos em linha (ex.: PT170) */
+main#data code {
+    padding: 0 0.25rem;
+    background: #f3f4f6;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.data_note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ---------- números principais (components/numberCards.css) ---------- */
+
+#data_summary .number_cards {
+    --card-min: 9rem;
+}
+
+#data_summary .number_card_value {
+    font-size: 1.5rem;
+}
+
+/* ---------- tabelas (variáveis e códigos) ---------- */
+
+.data_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data_table th,
+.data_table td {
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.data_table th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* Nome da variável (1.ª coluna), sem quebra de linha */
+.data_section > .data_table td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- gráfico do tratamento dos dados (components/barList.css) ---------- */
+
+/* Texto e barras maiores do que nas restantes listas */
+#data_pipeline .bar_list_line {
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+}
+
+#data_pipeline .bar_list_bar {
+    height: 18px;
+}
+
+/* Nome de cada passo */
+#data_pipeline .bar_list_label > span:first-child {
+    font-weight: 600;
+}
+
+/* Número de registos (o valor representado pela barra) em destaque */
+#data_pipeline .bar_list_value > span:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ---------- listas de códigos ---------- */
+
+/* Duas listas lado a lado */
+.data_codes {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.data_code_list h3 {
+    margin-top: 0;
+}
+
+/* Coluna do código */
+.data_code {
+    width: 3rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+/* ---------- ecrãs estreitos ---------- */
+
+/* Ecrãs estreitos: etiqueta por cima da barra no gráfico do tratamento e listas de códigos empilhadas */
+@media ( max-width: 800px ) {
+    #data_pipeline .bar_list_line {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    #data_pipeline .bar_list_value {
+        align-items: flex-start;
+    }
+
+    .data_codes {
+        grid-template-columns: 1fr;
+    }
+}

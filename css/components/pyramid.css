@@ -1,0 +1,21 @@
+/*
+    pyramid.css — Pirâmide (js/components/pyramid.js).
+    O texto e os eixos usam .chart (chartFrame.css) e .chart_axis (lineChart.css).
+*/
+
+/* Ao contrário dos outros SVG .chart, a pirâmide não estica: a altura é definida em JavaScript */
+.chart.pyramid {
+    flex: none;
+}
+
+/* Títulos dos lados ("Female", "Male") */
+.pyramid .pyramid_side_title {
+    font-weight: 600;
+    fill: var(--text);
+}
+
+/* Contorno da barra sob o rato */
+.pyramid_side:hover rect:first-child {
+    stroke: var(--text);
+    stroke-width: 1;
+}

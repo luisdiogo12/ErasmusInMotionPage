@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data · Erasmus+ in Motion</title>
+    <!-- Folhas de estilo, da mais geral para a mais específica: base, layout comum, componentes, vistas e página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components/barList.css">
+    <link rel="stylesheet" href="css/components/numberCards.css">
+    <link rel="stylesheet" href="css/pages/data.css">
+    <!--
+        D3.js v7: carregamento de dados, escalas, eixos, projeções geográficas e manipulação do DOM/SVG.
+        Usa o objeto global d3
+    -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="site_header">
+        <a class="site_title" href="index.html">Erasmus+ in Motion</a>
+        <nav>
+            <a href="index.html">Introduction</a>
+            <a href="data.html" aria-current="page">Data</a>
+            <a href="explore.html">Explore</a>
+            <a href="conclusions.html">Conclusions</a>
+        </nav>
+    </header>
+
+    <!--
+        Página Dados: fonte, significado e tratamento dos dados. O texto é estático; o JavaScript
+        (js/pages/data.js, js/views/data/about.js) desenha os números principais (#data_summary),
+        o gráfico do tratamento (#data_pipeline) e as listas de códigos (#data_codes)
+    -->
+    <main id="data">
+        <h1>About the data</h1>
+        <p class="data_lead">
+            Where the data comes from, what each variable means, how it was prepared for this site
+            and what to keep in mind when reading the charts.
+        </p>
+
+        <!-- Fonte e autores dos dados -->
+        <section class="data_section">
+            <h2>Source</h2>
+            <p>
+                The data comes from the dataset <strong>“Mobility of Erasmus+ students in Europe”</strong>
+                by <strong>Tuomas Väisänen, Milad Malekzadeh, Oula Inkeröinen and Olle Järv</strong> (2025),
+                published on Zenodo. The authors took the official Erasmus+ mobility records
+                published by the European Commission
+                (<a href="https://data.europa.eu/data/datasets/erasmus-mobility-raw-data">Erasmus+ Mobility Raw Data</a>)
+                and placed each mobility on the map of European regions.
+            </p>
+            <ul class="data_refs">
+                <li>
+                    T. Väisänen, M. Malekzadeh, O. Inkeröinen and O. Järv,
+                    “Mobility of Erasmus+ students in Europe: Geolocated individual and aggregate mobility flows
+                    from 2014 to 2023”, Zenodo, 2025.
+                    <a href="https://doi.org/10.5281/zenodo.16737523">doi:10.5281/zenodo.16737523</a>
+                </li>
+                <li>
+                    T. Väisänen, M. Malekzadeh, O. Inkeröinen et al., “Mobility of Erasmus+ students in Europe:
+                    Geolocated individual and aggregate mobility flows from 2014 to 2022”,
+                    <em>Scientific Data</em> 12, 489 (2025).
+                    <a href="https://doi.org/10.1038/s41597-025-04789-0">doi:10.1038/s41597-025-04789-0</a>
+                </li>
+                <li>
+                    Region and country boundaries: © EuroGeographics for the administrative boundaries
+                    (Eurostat GISCO, NUTS 2021 and Countries 2020).
+                </li>
+            </ul>
+        </section>
+
+        <!-- Definição de registo e números principais -->
+        <section class="data_section">
+            <h2>What one record is</h2>
+            <p>
+                Each record is a group of students who did the same kind of mobility: they left the same region
+                for the same region, started in the same month, stayed the same number of months and have the
+                same profile (age, gender, level, field of study).
+                <em>Actual Participants</em> says how many students are in the group, so the charts always
+                <strong>add up participants</strong>, not records.
+            </p>
+            <!-- Números principais (desenhados em JavaScript) -->
+            <div id="data_summary"></div>
+        </section>
+
+        <!-- Variáveis: descrição, valores e valores em falta -->
+        <section class="data_section">
+            <h2>Variables</h2>
+            <table class="data_table">
+                <thead>
+                    <tr><th>Variable</th><th>What it is</th><th>Values</th><th>Missing</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mobility Start Year</td><td>Year the mobility started</td><td>2019–2023</td><td>–</td></tr>
+                    <tr><td>Mobility Start Month</td><td>Month the mobility started</td><td>January to December</td><td>–</td></tr>
+                    <tr><td>Mobility Duration (months)</td><td>How long the mobility lasted</td><td>3–12 months</td><td>–</td></tr>
+                    <tr><td>orig_NUTS</td><td>Home region (sending)</td><td>NUTS 3 code, 2021 version: 922 regions in 36 countries</td><td>–</td></tr>
+                    <tr><td>dest_NUTS</td><td>Host region (receiving)</td><td>NUTS 3 code, 2021 version: 1,472 regions in 37 countries</td><td>–</td></tr>
+                    <tr><td>Actual Participants</td><td>Number of students in the record</td><td>1–30</td><td>–</td></tr>
+                    <tr><td>Participant Gender</td><td>Gender</td><td>Female, Male</td><td>1,333 records</td></tr>
+                    <tr><td>Participant Age</td><td>Age when the mobility started</td><td>18 to 59, year by year, and 60+</td><td>–</td></tr>
+                    <tr><td>Education Level</td><td>Level of study (ISCED)</td><td>5 levels, from short-cycle to doctoral</td><td>–</td></tr>
+                    <tr><td>Field of Education (broad)</td><td>Field of study (ISCED-F 2013)</td><td>10 broad fields</td><td>–</td></tr>
+                    <tr><td>Fewer Opportunities</td><td>Student with fewer opportunities (e.g. disability, economic or social obstacles)</td><td>Yes, No</td><td>11,749 records</td></tr>
+                </tbody>
+            </table>
+            <p class="data_note">
+                The country is not a separate variable: it is the first two letters of the region code
+                (e.g. <code>PT170</code> is in Portugal). Greece uses <code>EL</code> and the United Kingdom <code>UK</code>.
+            </p>
+        </section>
+
+        <!-- Tratamento dos dados: do dataset original ao dataset do site -->
+        <section class="data_section">
+            <h2>From the original dataset to this site</h2>
+            <p>
+                The original dataset has 2.5 million records and 32 variables, from 2014 to 2023 and for all
+                education sectors. It was cleaned and reduced in Python notebooks (in <code>data_analysis/notebooks</code>),
+                keeping one rule: <strong>wrong values are removed, not corrected</strong>.
+            </p>
+            <div id="data_pipeline" class="data_pipeline"></div>
+            <h3>Main decisions</h3>
+            <ul>
+                <li><strong>Higher education only:</strong> the theme of this site (96.5% of the original records).</li>
+                <li><strong>Inconsistent records removed</strong> (0.6%): region codes that do not match the country, home and host in the same country, impossible ages and durations over a year.</li>
+                <li><strong>One region map for all years:</strong> every region code was converted to the NUTS 2021 version.</li>
+                <li><strong>Broader categories:</strong> 178 fields of study grouped into 10 broad fields, and ages of 60 or more into 60+.</li>
+                <li><strong>2019–2023:</strong> the five most recent years (before COVID-19, the drop, the recovery and the new 2021–2027 programme), which also halves the file.</li>
+                <li><strong>Missing values kept as “unknown”:</strong> they are concentrated in some years and countries, so removing them would distort the data.</li>
+            </ul>
+        </section>
+
+        <!-- Limitações dos dados -->
+        <section class="data_section">
+            <h2>Limitations</h2>
+            <ul>
+                <li><strong>Fewer opportunities</strong> is defined by each country with its own criteria (from 1% of “Yes” in Czechia to 32% in Slovenia), so compare countries with care.</li>
+                <li><strong>Region changes:</strong> converting older region codes to NUTS 2021 is approximate where borders changed.</li>
+                <li><strong>Overseas regions</strong> (such as the Canary Islands, Madeira or French Guiana) belong to their country, so they are far from it on the map.</li>
+                <li><strong>Large regions send more students</strong> simply because more people live there: the numbers are not relative to population.</li>
+                <li><strong>No exact dates:</strong> each mobility has only its start year, start month and duration in months.</li>
+            </ul>
+        </section>
+
+        <!-- Códigos dos níveis de ensino e das áreas de estudo (desenhados a partir de js/domain/options.js) -->
+        <section class="data_section">
+            <h2>Codes</h2>
+            <p>
+                Levels and fields follow the UNESCO classifications ISCED 2011 (levels) and ISCED-F 2013 (fields).
+                The data stores the code; the site shows the name.
+            </p>
+            <div id="data_codes" class="data_codes"></div>
+        </section>
+    </main>
+
+    <!-- Ponto de entrada da página (módulo ES, que importa os restantes módulos com import) -->
+    <script type="module" src="js/pages/data.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/*
+    explore.css — Layout da página Explorar (CSS Grid).
+
+    Duas colunas:
+    - barra lateral dos filtros, sempre visível durante o scroll;
+    - conteúdo, organizado em secções verticais:
+        - 1.ª secção, com a altura da janela: mapa, painel de detalhes e evolução temporal;
+        - 2.ª secção: matriz de fluxos e perfil dos estudantes;
+        - 3.ª secção: sazonalidade.
+*/
+
+/* Grelha de duas colunas: barra lateral de largura fixa e conteúdo. Sem o padding comum de main */
+main#explore {
+    padding: 0;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+/* ---------- barra lateral dos filtros ---------- */
+
+/* Fixa por baixo do cabeçalho durante o scroll (sticky; align-self: start impede que estique na grelha).
+   Altura da janela menos o cabeçalho, com scroll interno se o conteúdo não couber */
+.explore_filters {
+    position: sticky;
+    top: var(--header-height);
+    align-self: start;
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+}
+
+/* min-width: 0 impede que um gráfico largo alargue a coluna para além da janela */
+.explore_content {
+    min-width: 0;
+}
+
+/* ---------- 1.ª secção: visão geral ---------- */
+
+/* Altura da janela menos o cabeçalho (mínimo 600px). Duas colunas (mapa com o dobro da largura do painel)
+   e duas linhas (mapa flexível, evolução temporal com 220px); o painel de detalhes ocupa as duas linhas */
+.explore_overview {
+    height: calc(100vh - var(--header-height));
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 220px;
+    grid-template-areas:
+        "map      details"
+        "timeline details";
+    gap: 1rem;
+    padding: 1rem;
+}
+
+#map {
+    grid-area: map;
+    min-height: 0;
+}
+
+/* Scroll interno quando o conteúdo do painel excede a altura disponível */
+#details {
+    grid-area: details;
+    overflow-y: auto;
+}
+
+#timeline {
+    grid-area: timeline;
+}
+
+/* Contentores dos gráficos; min-height: 0 permite que o SVG encolha para caber */
+#timeline,
+#flows,
+#pyramid,
+#profile_bars,
+#seasonality {
+    min-height: 0;
+    padding: 0.5rem;
+}
+
+/* ---------- 2.ª secção: fluxos e perfil ---------- */
+
+/* Duas colunas iguais com altura mínima de 880px (a pirâmide etária ocupa cerca de 430px: 43 linhas de 9px,
+   seguida das barras do perfil). A altura é mínima e não fixa, para que o perfil possa crescer
+   (ex.: etiquetas em duas linhas em ecrãs estreitos) sem scroll interno */
+.explore_flows_profile {
+    min-height: 880px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+/* Perfil em três linhas: frase descritiva, pirâmide (altura própria) e barras (espaço restante) */
+#profile {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.5rem;
+    min-height: 0;
+}
+
+/* ---------- 3.ª secção: sazonalidade ---------- */
+
+/* Uma caixa com metade da largura */
+.explore_season {
+    height: 320px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+/* Créditos do mapa, no fim da página */
+#explore .source {
+    margin: 0 1rem 1rem;
+}
+
+/* ---------- modo debug: destaque do layout ----------
+   Ativo apenas com a classe debug_layout no <body>, adicionada em modo debug
+   (cd src && uv run serve.py --debug; ver js/config/mode.js).
+   Cada caixa com data-label recebe uma cor e o seu nome. As cores seguem o mantra de Shneiderman:
+   azul = visão geral, laranja = filtros, verde = detalhes. */
+
+.debug_layout [data-label] {
+    position: relative;
+    outline: 2px dashed rgba( 0, 0, 0, 0.25 );
+    outline-offset: -2px;
+}
+
+/* A barra dos filtros mantém-se sticky (a regra anterior torná-la-ia relative);
+   um elemento sticky também serve de referência ao ::before */
+.debug_layout #filters {
+    position: sticky;
+}
+
+/* Nome da caixa (atributo data-label), no canto superior esquerdo */
+.debug_layout [data-label]::before {
+    content: attr( data-label );
+    position: absolute;
+    top: 0.25rem;
+    left: 0.5rem;
+    z-index: 1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba( 0, 0, 0, 0.6 );
+}
+
+/* Azul: vistas de visão geral */
+.debug_layout #map,
+.debug_layout #timeline,
+.debug_layout #flows,
+.debug_layout #pyramid,
+.debug_layout #profile_bars,
+.debug_layout #seasonality {
+    background: #e8f0fe;
+}
+
+/* Laranja: filtros */
+.debug_layout #filters {
+    background: #fff4e5;
+}
+
+/* Verde: detalhes */
+.debug_layout #details {
+    background: #e9f7ef;
+}
+
+/* Espaço superior para o nome da caixa não se sobrepor ao conteúdo */
+.debug_layout #details,
+.debug_layout #filters,
+.debug_layout #timeline,
+.debug_layout #flows,
+.debug_layout #pyramid,
+.debug_layout #profile_bars,
+.debug_layout #seasonality {
+    padding-top: 1.75rem;
+}
+
+/* Botão "Back to Europe" abaixo do nome do mapa */
+.debug_layout .map_back {
+    top: 1.5rem;
+}
+
+/* Contentor do perfil: cinzento claro, com espaço para o seu nome acima do da pirâmide */
+.debug_layout #profile {
+    background: #f3f4f6;
+    padding: 1.75rem 0.5rem 0.5rem;
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore · Erasmus+ in Motion</title>
+    <!-- Folhas de estilo, da mais geral para a mais específica: base, layout comum, componentes, vistas e página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components/chartFrame.css">
+    <link rel="stylesheet" href="css/components/lineChart.css">
+    <link rel="stylesheet" href="css/components/bands.css">
+    <link rel="stylesheet" href="css/components/barList.css">
+    <link rel="stylesheet" href="css/components/pyramid.css">
+    <link rel="stylesheet" href="css/components/numberCards.css">
+    <link rel="stylesheet" href="css/components/sortableTable.css">
+    <link rel="stylesheet" href="css/components/colorLegend.css">
+    <link rel="stylesheet" href="css/views/explore/filters.css">
+    <link rel="stylesheet" href="css/views/explore/map.css">
+    <link rel="stylesheet" href="css/views/explore/details.css">
+    <link rel="stylesheet" href="css/views/explore/timeline.css">
+    <link rel="stylesheet" href="css/views/explore/flows.css">
+    <link rel="stylesheet" href="css/views/explore/profile.css">
+    <link rel="stylesheet" href="css/pages/explore.css">
+    <!--
+        D3.js v7: carregamento de dados, escalas, eixos, projeções geográficas e manipulação do DOM/SVG.
+        Usa o objeto global d3
+    -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!--
+        TopoJSON Client 3.1: converte as fronteiras (TopoJSON) em GeoJSON para o d3 as desenhar
+        (primeiro uso em js/query/load.js, loadRegionData). Usa o objeto global topojson
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<!-- Em modo debug (cd src && uv run serve.py --debug), o <body> recebe a classe debug_layout,
+     que destaca as caixas do layout (ver js/config/mode.js e o fim de css/pages/explore.css) -->
+<body>
+    <header class="site_header">
+        <a class="site_title" href="index.html">Erasmus+ in Motion</a>
+        <nav>
+            <a href="index.html">Introduction</a>
+            <a href="data.html">Data</a>
+            <a href="explore.html" aria-current="page">Explore</a>
+            <a href="conclusions.html">Conclusions</a>
+        </nav>
+    </header>
+
+    <!--
+        Contentores das vistas da página Explorar. Cada um tem:
+        - um id, usado pelo JavaScript para desenhar a vista (ex.: d3.select( "#map" ));
+        - um data-label, o nome mostrado no modo debug_layout
+    -->
+    <main id="explore">
+        <!-- Barra lateral dos filtros (métrica, anos, idades, caixas de seleção), sempre visível -->
+        <aside id="filters" class="explore_filters" data-label="Filtros"></aside>
+
+        <!-- Conteúdo, à direita da barra lateral -->
+        <div class="explore_content">
+            <!-- 1.ª secção (visível sem scroll): mapa, painel de detalhes e evolução temporal -->
+            <section class="explore_overview">
+                <div id="map" data-label="A. Mapa"></div>
+                <aside id="details" data-label="Painel de detalhes (país selecionado)"></aside>
+                <div id="timeline" data-label="C. Evolução no tempo (linhas por trimestre)"></div>
+            </section>
+
+            <!-- 2.ª secção: matriz de fluxos entre países e perfil dos estudantes -->
+            <section class="explore_flows_profile">
+                <div id="flows" data-label="B. Fluxos entre países (matriz)"></div>
+                <div id="profile" data-label="D. Perfil">
+                    <div id="pyramid" data-label="Pirâmide etária (idade × género)"></div>
+                    <div id="profile_bars" data-label="Barras (área, nível, menos oportunidades)"></div>
+                </div>
+            </section>
+
+            <!-- 3.ª secção: sazonalidade -->
+            <section class="explore_season">
+                <div id="seasonality" data-label="C. Sazonalidade (linhas por mês do ano)"></div>
+            </section>
+
+            <p class="source">Boundaries: © EuroGeographics for the administrative boundaries (Eurostat GISCO, NUTS 2021 and Countries 2020).</p>
+        </div>
+    </main>
+
+    <!-- Ponto de entrada da página (módulo ES, que importa os restantes módulos com import) -->
+    <script type="module" src="js/pages/explore.js"></script>
+</body>
+</html>

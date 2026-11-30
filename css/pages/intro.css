@@ -1,0 +1,134 @@
+/*
+    intro.css — Página Introdução (index.html, js/views/intro/stories.js).
+    Os gráficos, cartões e barras usam os estilos dos componentes (css/components/); aqui ficam os ajustes da página.
+*/
+
+/* Coluna central com largura limitada, para facilitar a leitura */
+main#intro {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* ---------- cabeçalho da página (título, números principais, ações) ---------- */
+
+.intro_hero {
+    padding: 3rem 0 2.5rem;
+    text-align: center;
+}
+
+.intro_hero h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    color: var(--accent);
+}
+
+.intro_lead {
+    max-width: 40rem;
+    margin: 0.75rem auto 2rem;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Números principais (components/numberCards.css), maiores do que no resto do site */
+.intro_hero .number_cards {
+    --card-min: 10rem;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.intro_hero .number_card {
+    padding: 1rem;
+}
+
+.intro_hero .number_card_value {
+    font-size: 1.8rem;
+}
+
+/* Botões de navegação, centrados */
+.intro_actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* Ligações com aparência de botão, sem sublinhado */
+.intro_actions .button,
+.intro_end .button {
+    text-decoration: none;
+}
+
+/* Botão principal ("Open the explorer"), preenchido na cor principal */
+.intro_button_main {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+/* ---------- histórias ---------- */
+
+/* História: texto à esquerda e gráfico à direita, separada da anterior por uma linha */
+.intro_story {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.intro_text h2 {
+    margin: 0 0 0.75rem;
+    color: var(--accent);
+}
+
+.intro_text p {
+    margin: 0 0 0.75rem;
+}
+
+/* Valores no texto (elementos data-fact, preenchidos em JavaScript) */
+[data-fact] {
+    font-weight: 600;
+}
+
+/* Contentor de cada gráfico com altura fixa (a moldura, chartFrame.css, distribui título e SVG) */
+.intro_chart {
+    height: 280px;
+}
+
+/* ---------- listas dos países que mais enviam e recebem ---------- */
+
+/* Duas listas lado a lado; altura ajustada ao conteúdo */
+.intro_chart_bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    height: auto;
+}
+
+/* ---------- convite final para o explorador ---------- */
+
+.intro_end {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.intro_end h2 {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+}
+
+.intro_end p {
+    margin: 0 0 1.5rem;
+    color: var(--text-muted);
+}
+
+/* ---------- ecrãs estreitos ---------- */
+
+/* Texto e gráfico de cada história empilhados */
+@media ( max-width: 800px ) {
+    .intro_story {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}

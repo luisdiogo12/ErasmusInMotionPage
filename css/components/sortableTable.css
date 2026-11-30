@@ -1,0 +1,76 @@
+/*
+    sortableTable.css — Tabela ordenável (js/components/sortableTable.js).
+*/
+
+/* Algarismos de largura fixa, para os valores ficarem alinhados */
+.sortable_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sortable_table th,
+.sortable_table td {
+    padding: 0.2rem 0.3rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+/* Colunas numéricas (títulos e células) alinhadas à direita */
+.sortable_table .sortable_table_numeric {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Títulos: botões com aparência de texto */
+.sortable_table th button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Título sob o rato ou da coluna de ordenação */
+.sortable_table th button:hover,
+.sortable_table th[aria-sort] button {
+    color: var(--text);
+}
+
+/* Referência de posicionamento da barra de fundo */
+.sortable_table td {
+    position: relative;
+}
+
+/* Barra de fundo da coluna de ordenação, alinhada à direita; largura e cor definidas em JavaScript */
+.sortable_table_bar {
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    right: 0;
+    opacity: 0.25;
+    border-radius: 2px;
+}
+
+/* O texto fica por cima da barra */
+.sortable_table_text {
+    position: relative;
+}
+
+/* Linhas clicáveis */
+.sortable_table_clickable tbody tr {
+    cursor: pointer;
+}
+
+.sortable_table_clickable tbody tr:hover {
+    background: #f3f4f6;
+}
+
+.sortable_table_clickable tbody tr:hover td:first-child {
+    color: var(--accent);
+    text-decoration: underline;
+}

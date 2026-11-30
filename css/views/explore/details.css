@@ -1,0 +1,159 @@
+/*
+    details.css — Painel de detalhes (js/views/explore/details.js).
+    Os cartões e a tabela de países e regiões usam os estilos dos componentes (numberCards.css, sortableTable.css);
+    este ficheiro define o cabeçalho, as secções, os separadores, a pesquisa e a tabela anual.
+*/
+
+#details {
+    padding: 1rem;
+}
+
+/* Mensagens de estado (ex.: "None.", resultado vazio da pesquisa) */
+.details_message {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Título (caminho "All countries › País › Região"); o espaçamento inferior é dado por .details_header */
+.details_title {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--accent);
+}
+
+/* Cartões mais estreitos, para os três caberem lado a lado no painel */
+#details .number_cards {
+    --card-min: 6rem;
+}
+
+/* Títulos das secções (tabela de países e regiões, tabela anual) */
+.details_section h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 0.9rem;
+}
+
+/* Tabela anual: largura total, valores alinhados à direita com algarismos de largura fixa */
+.details_years td {
+    font-variant-numeric: tabular-nums;
+}
+
+.details_years {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.details_years th,
+.details_years td {
+    padding: 0.2rem 0.4rem;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Coluna do ano alinhada à esquerda */
+.details_years th:first-child,
+.details_years td:first-child {
+    text-align: left;
+}
+
+/* Cabeçalho: título à esquerda e botão de navegação à direita (passa para a linha seguinte se não couber) */
+.details_header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Níveis superiores do caminho: botões com aparência de ligação */
+.details_crumb {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Mensagem de filtro vazio */
+.details_empty {
+    margin: 0.5rem 0;
+    color: var(--text-muted);
+}
+
+/* ---------- tabela de países e regiões ---------- */
+
+.details_table {
+    margin-top: 1.25rem;
+}
+
+/* Separadores à esquerda e pesquisa à direita (passa para a linha seguinte se não couber) */
+.details_table_controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Separadores contíguos (controlo segmentado) */
+.details_tabs {
+    display: flex;
+}
+
+.details_tab {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.details_tab:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.details_tab:last-child {
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Separador ativo */
+.details_tab[aria-pressed="true"] {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.details_search {
+    flex: 1;
+    min-width: 7rem;
+    max-width: 12rem;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+/* Botão "Show all" / "Show top 10", com aparência de ligação */
+.details_more {
+    margin-top: 0.4rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Nomes longos de regiões quebram linha em vez de alargar a tabela */
+#details .sortable_table td:first-child {
+    overflow-wrap: anywhere;
+}

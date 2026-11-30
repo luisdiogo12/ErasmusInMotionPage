@@ -1,0 +1,146 @@
+/*
+    map.css — Mapa da página Explorar (js/views/explore/map.js).
+*/
+
+/* O SVG ocupa o contentor; o viewBox mantém as proporções */
+#map svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Fronteiras brancas finas */
+.map_country {
+    stroke: #ffffff;
+    stroke-width: 0.5;
+    cursor: pointer;
+}
+
+.map_country:hover {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+}
+
+.map_country_selected {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+}
+
+/* Destaque a partir da tabela do painel de detalhes (highlightOnMap): laranja, uma cor não usada nos dados,
+   para se distinguir da seleção */
+.map_country.map_highlighted,
+.map_region.map_highlighted {
+    stroke: #f59e0b;
+    stroke-width: 3;
+}
+
+/* Referência de posicionamento dos controlos sobrepostos; user-select: none evita que o duplo clique selecione texto */
+#map {
+    position: relative;
+    user-select: none;
+}
+
+/* Botão "Back to Europe", no canto superior esquerdo */
+.map_back {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+}
+
+/* Regiões NUTS3 (mapa de um país) */
+.map_region {
+    stroke: #ffffff;
+    stroke-width: 0.5;
+    cursor: pointer;
+}
+
+.map_region:hover {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+}
+
+.map_region_selected {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+}
+
+/* Legenda sobreposta ao mapa, no canto inferior esquerdo, com fundo semitransparente */
+.map_legend {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    background: rgba( 255, 255, 255, 0.85 );
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* No mapa da Europa: canto superior direito, por baixo da caixa "Show flows" (updateMap) */
+.map_legend_top {
+    top: 3rem;
+    right: 0.5rem;
+    bottom: auto;
+    left: auto;
+}
+
+/* Caixas dos territórios ultramarinos: fundo branco, que cobre os países de contexto */
+.map_inset rect {
+    fill: #ffffff;
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.map_inset text {
+    font-size: 12px;
+    fill: var(--text-muted);
+}
+
+/* Caixa de um território com uma só região: toda a caixa é clicável */
+.map_inset_clickable {
+    cursor: pointer;
+}
+
+.map_inset_clickable:hover rect {
+    stroke: var(--accent);
+}
+
+/* Países fora dos dados (tracejados): sem eventos do rato */
+.map_context_country {
+    stroke: #ffffff;
+    stroke-width: 0.5;
+    pointer-events: none;
+}
+
+/* Fundo invisível que recebe os cliques em zonas vazias (pointer-events: all, apesar de fill: none) */
+.map_background {
+    fill: none;
+    pointer-events: all;
+}
+
+/* Caixa "Show flows", no canto superior direito, com fundo semitransparente */
+.map_flows {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    background: rgba( 255, 255, 255, 0.85 );
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* Inativa sem país selecionado */
+.map_flows_disabled {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+/* Necessário porque display: flex sobrepõe-se ao atributo hidden */
+.map_flows[hidden] {
+    display: none;
+}

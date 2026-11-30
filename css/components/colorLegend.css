@@ -1,0 +1,31 @@
+/*
+    colorLegend.css — Legenda de escalas de cor (js/components/colorLegend.js).
+*/
+
+.legend_title {
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* SVG com tamanho fixo em píxeis (definido em JavaScript) */
+.legend {
+    display: block;
+}
+
+/* Valores do eixo, etiquetas das pontas e texto das amostras */
+.legend text {
+    font-family: inherit;
+    font-size: 11px;
+    fill: var(--text-muted);
+}
+
+.legend_axis line {
+    stroke: var(--text-muted);
+}
+
+/* Contorno das amostras, para serem visíveis mesmo quando claras ou tracejadas */
+.legend_swatch rect {
+    stroke: var(--border);
+    stroke-width: 1;
+}

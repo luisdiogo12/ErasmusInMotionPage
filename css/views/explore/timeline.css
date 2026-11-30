@@ -1,0 +1,14 @@
+/*
+    timeline.css — Evolução temporal (js/views/explore/timeline.js).
+    O gráfico usa os estilos dos componentes (lineChart.css, bands.css); aqui ficam os anos clicáveis.
+*/
+
+/* Anos por baixo do eixo; os anos incluídos no filtro ficam destacados */
+.timeline_years text {
+    cursor: pointer;
+}
+
+.timeline_years .timeline_year_active {
+    fill: var(--text);
+    font-weight: 600;
+}

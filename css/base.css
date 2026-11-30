@@ -1,0 +1,65 @@
+/*
+    base.css — Estilos base comuns a todas as páginas: variáveis de cor e de medidas, tipografia,
+    modelo de caixa e botões.
+*/
+
+/* Variáveis globais, usadas pelos restantes ficheiros com var(--nome) */
+:root {
+    --text: #1f2933;
+    --text-muted: #6b7280;
+    --bg: #ffffff;
+    --border: #e5e7eb;
+    --accent: #0b2a5b;
+
+    /* Medidas usadas em cálculos de layout (ex.: altura do 1.º ecrã do Explorar = janela − cabeçalho) */
+    --header-height: 3.25rem;
+    --sidebar-width: 280px;
+
+    font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* A largura e a altura incluem o padding e a borda */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Página em coluna, com pelo menos a altura da janela */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Conteúdo principal: ocupa o espaço restante */
+main {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+/* Texto de fontes e créditos */
+.source {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Botão do site: contorno e texto na cor principal, fundo branco */
+.button {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.button:disabled {
+    border-color: var(--border);
+    color: var(--text-muted);
+    cursor: default;
+}

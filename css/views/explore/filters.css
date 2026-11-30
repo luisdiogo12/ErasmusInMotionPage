@@ -1,0 +1,198 @@
+/*
+    filters.css — Barra lateral dos filtros (js/views/explore/filters.js).
+*/
+
+#filters {
+    padding: 1rem;
+    font-size: 0.85rem;
+}
+
+/* Grupo de controlos: sem a moldura do fieldset, separado por uma linha inferior */
+.filters_group {
+    margin: 0 0 0.75rem;
+    padding: 0 0 0.75rem;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.filters_group legend {
+    padding: 0;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+/* Opção (caixa ou botão de opção e etiqueta), alinhada com a 1.ª linha de etiquetas longas */
+.filters_option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 0.2rem;
+    cursor: pointer;
+}
+
+.filters_option input {
+    margin: 0.15rem 0 0;
+}
+
+/* Nota de um filtro (ex.: aviso sobre "Fewer opportunities") */
+.filters_note {
+    margin: 0 0 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Listas de anos ("From" e "To") lado a lado */
+.filters_years {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.filters_year {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* Botões "Select all" e "Clear all" (aparência de .button, em base.css) */
+.filters_bulk {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Título do grupo com a contagem ("2 of 10") e os atalhos "All" / "None" alinhados à direita */
+.filters_legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.filters_count {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.filters_links {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* Atalhos: botões com aparência de ligação */
+.filters_link {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.filters_link:hover {
+    text-decoration: underline;
+}
+
+.filters_link:disabled {
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+/* Filtro sem opções selecionadas (nenhum estudante passa): título e contagem a vermelho */
+.filters_group_empty legend,
+.filters_group_empty .filters_count {
+    color: #b91c1c;
+}
+
+/* ---------- intervalo de idades com duas pegas (drawAges, em filters.js) ---------- */
+
+/* Contentor dos dois input range sobrepostos */
+.filters_range {
+    position: relative;
+    height: 1.5rem;
+    margin: 0 0.4rem;
+}
+
+/* Calha visível, centrada verticalmente */
+.filters_range_track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+    background: var(--border);
+}
+
+/* Troço da calha entre as pegas; posição e largura definidas em JavaScript */
+.filters_range_fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* Inputs transparentes e sem eventos do rato, para não se bloquearem um ao outro;
+   apenas as pegas recebem eventos (pointer-events: auto, abaixo) */
+.filters_range input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Com as pegas sobrepostas, a que ainda se pode mover fica por cima (showAges, em filters.js) */
+.filters_range input.filters_range_on_top {
+    z-index: 1;
+}
+
+/* Calhas nativas invisíveis (a visível é .filters_range_track) */
+.filters_range input::-webkit-slider-runnable-track {
+    background: none;
+}
+
+.filters_range input::-moz-range-track {
+    background: none;
+}
+
+/* Pegas: círculos brancos com contorno na cor principal (regras separadas para WebKit/Blink e Firefox) */
+.filters_range input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.filters_range input::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Intervalo selecionado em texto (ex.: "20 – 25") */
+.filters_range_text {
+    margin: 0.2rem 0 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}

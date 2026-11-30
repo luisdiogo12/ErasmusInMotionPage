@@ -1,0 +1,20 @@
+/*
+    lineChart.css — Gráfico de linhas (js/components/lineChart.js).
+    Os eixos (.chart_axis) são também usados pela pirâmide.
+*/
+
+.chart_axis line,
+.chart_axis path {
+    stroke: var(--text-muted);
+}
+
+/* Linhas de grelha do eixo vertical */
+.chart_grid line {
+    stroke: var(--border);
+}
+
+/* Linhas das séries; a cor é definida em JavaScript */
+.chart_line {
+    fill: none;
+    stroke-width: 2;
+}

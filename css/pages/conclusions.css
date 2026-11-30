@@ -1,0 +1,80 @@
+/*
+    conclusions.css — Página Conclusões (conclusions.html, js/views/conclusions/cards.js).
+*/
+
+/* Coluna central com espaço para dois cartões lado a lado */
+main#conclusions {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+main#conclusions h1 {
+    margin: 1.5rem 0 0.5rem;
+    color: var(--accent);
+}
+
+.conclusions_lead {
+    max-width: 44rem;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* Grupos (Where, When, Who) separados por uma linha superior */
+.conclusions_group {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.conclusions_group h2 {
+    margin: 0 0 1rem;
+    color: var(--accent);
+}
+
+/* Grelha de cartões com largura mínima de 20rem */
+.conclusions_cards {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( 20rem, 1fr ) );
+    gap: 1rem;
+}
+
+/* Cartão em coluna: pergunta, resposta, explicação e ligação */
+.conclusions_card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.conclusions_card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Resposta curta, em destaque */
+.conclusions_answer {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.conclusions_detail {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+/* Ligação encostada ao fundo do cartão (margin-top: auto), alinhada entre cartões lado a lado */
+.conclusions_link {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.conclusions_link:hover {
+    text-decoration: underline;
+}

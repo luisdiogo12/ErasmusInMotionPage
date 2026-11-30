@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction · Erasmus+ in Motion</title>
+    <!-- Folhas de estilo, da mais geral para a mais específica: base, layout comum, componentes, vistas e página -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components/chartFrame.css">
+    <link rel="stylesheet" href="css/components/lineChart.css">
+    <link rel="stylesheet" href="css/components/bands.css">
+    <link rel="stylesheet" href="css/components/barList.css">
+    <link rel="stylesheet" href="css/components/numberCards.css">
+    <link rel="stylesheet" href="css/pages/intro.css">
+    <!--
+        D3.js v7: carregamento de dados, escalas, eixos, projeções geográficas e manipulação do DOM/SVG.
+        Usa o objeto global d3
+    -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="site_header">
+        <a class="site_title" href="index.html">Erasmus+ in Motion</a>
+        <nav>
+            <a href="index.html" aria-current="page">Introduction</a>
+            <a href="data.html">Data</a>
+            <a href="explore.html">Explore</a>
+            <a href="conclusions.html">Conclusions</a>
+        </nav>
+    </header>
+
+    <!--
+        Página Introdução: título e números principais, quatro histórias (cada uma com um gráfico)
+        e o convite para o explorador.
+        O texto é estático; os valores em <span data-fact="…"> e os gráficos (os <div> vazios)
+        são calculados a partir dos dados por js/pages/intro.js
+    -->
+    <main id="intro">
+        <!-- Título, descrição, números principais e botões de navegação -->
+        <section class="intro_hero">
+            <h1>Erasmus+ in Motion</h1>
+            <p class="intro_lead">
+                How higher education students moved between European countries with Erasmus+,
+                from <span data-fact="firstYear">2019</span> to <span data-fact="lastYear">2023</span>.
+            </p>
+            <div id="intro_numbers" class="intro_numbers"></div>
+            <div class="intro_actions">
+                <a class="button intro_button_main" href="explore.html">Open the explorer →</a>
+                <a class="button" href="data.html">About the data</a>
+            </div>
+        </section>
+
+        <!-- História 1: países que mais enviam e mais recebem -->
+        <section class="intro_story">
+            <div class="intro_text">
+                <h2>Who sends and who receives</h2>
+                <p>
+                    A few large countries move most of the students.
+                    <span data-fact="topSender">France</span> sends the most students
+                    (<span data-fact="topSenderValue">–</span>), while
+                    <span data-fact="topReceiver">Spain</span> is the most popular destination
+                    (<span data-fact="topReceiverValue">–</span>).
+                </p>
+                <p>
+                    Some countries receive many more students than they send, and others the opposite:
+                    in the explorer, the <em>Balance</em> view shows this on the map.
+                </p>
+            </div>
+            <div id="story_countries" class="intro_chart intro_chart_bars"></div>
+        </section>
+
+        <!-- História 2: queda em 2020 (COVID-19) e recuperação -->
+        <section class="intro_story">
+            <div class="intro_text">
+                <h2>The COVID-19 drop</h2>
+                <p>
+                    In <span data-fact="worstYear">2020</span> the number of students fell by
+                    <span data-fact="worstDrop">–</span> compared with the year before, when borders closed
+                    and classes moved online.
+                </p>
+                <p>
+                    Mobility recovered in the following years: in <span data-fact="lastYear">2023</span> it was back to
+                    <span data-fact="recovery">–</span> of the <span data-fact="firstYear">2019</span> level.
+                </p>
+            </div>
+            <div id="story_years" class="intro_chart"></div>
+        </section>
+
+        <!-- História 3: o Reino Unido após o Brexit -->
+        <section class="intro_story">
+            <div class="intro_text">
+                <h2>Brexit: the United Kingdom steps out</h2>
+                <p>
+                    The United Kingdom did not join the 2021–2027 Erasmus+ programme.
+                    Mobilities from projects approved earlier went on for a while, then faded out:
+                    the students sent by the UK went from <span data-fact="ukSentFirst">–</span>
+                    in <span data-fact="firstYear">2019</span> to <span data-fact="ukSentLast">–</span>
+                    in <span data-fact="lastYear">2023</span>.
+                </p>
+            </div>
+            <div id="story_uk" class="intro_chart"></div>
+        </section>
+
+        <!-- História 4: sazonalidade (mês de início das mobilidades) -->
+        <section class="intro_story">
+            <div class="intro_text">
+                <h2>The rhythm of the academic year</h2>
+                <p>
+                    Mobility follows the academic calendar: <span data-fact="q3Share">–</span> of the students
+                    start between July and September, with the new academic year.
+                    September alone is the busiest month by far. The second semester starts mostly in February and January.
+                </p>
+            </div>
+            <div id="story_season" class="intro_chart"></div>
+        </section>
+
+        <!-- Convite final para o explorador -->
+        <section class="intro_end">
+            <h2>Explore it yourself</h2>
+            <p>
+                Choose a country or region, filter by field of study, level, age or gender,
+                and see how the flows change over time.
+            </p>
+            <a class="button intro_button_main" href="explore.html">Open the explorer →</a>
+        </section>
+
+        <!-- Crédito da fonte dos dados -->
+        <p class="source">
+            Data: T. Väisänen, M. Malekzadeh, O. Inkeröinen and O. Järv,
+            “Mobility of Erasmus+ students in Europe: Geolocated individual and aggregate mobility flows from 2014 to 2023”,
+            Zenodo, 2025, <a href="https://doi.org/10.5281/zenodo.16737523">doi:10.5281/zenodo.16737523</a>.
+            Higher education students only, 2019–2023.
+        </p>
+    </main>
+
+    <!-- Ponto de entrada da página (módulo ES, que importa os restantes módulos com import) -->
+    <script type="module" src="js/pages/intro.js"></script>
+</body>
+</html>
